@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>For December</title>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-content">
+        <h1 class="app-title">For December</h1>
+
+        <section class="panel-section">
+          <h2 class="section-title">Typo</h2>
+          <p class="typo-preview">
+            적고있는 글이 내려오고 있습니다.적고있는 글이 내려오고 있습니다.최대 50글자까지 간으
+          </p>
+
+          <div class="control-row">
+            <span class="control-label">Typo Color</span>
+            <span class="color-swatch swatch-white" aria-label="Typo color"></span>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-label">Typo Size</div>
+            <div class="slider-track">
+              <span class="slider-thumb" style="--position: 65%"></span>
+            </div>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-label">Falling Speed</div>
+            <div class="slider-track">
+              <span class="slider-thumb" style="--position: 25%"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2 class="section-title">Background</h2>
+
+          <div class="control-row">
+            <span class="control-label">Background Color</span>
+            <span class="color-swatch swatch-sky" aria-label="Sky color"></span>
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">Rooftop Color</span>
+            <span class="color-swatch swatch-roof" aria-label="Roof color"></span>
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">House Color</span>
+            <span class="color-swatch swatch-house" aria-label="House color"></span>
+          </div>
+
+          <div class="graphic-picker">
+            <span class="control-label">Grapic</span>
+            <ul class="graphic-list" role="list">
+              <li>horse</li>
+              <li class="active">Snowman</li>
+              <li>tree</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <button class="capture-btn">Capture</button>
+    </aside>
+
+    <main class="scene">
+      <div class="cloud cloud-small"></div>
+      <div class="cloud cloud-large"></div>
+
+      <div class="tree">
+        <span class="tree-shape"></span>
+        <span class="tree-trunk"></span>
+      </div>
+
+      <div class="snowman">
+        <span class="snow snow-top"></span>
+        <span class="snow snow-middle"></span>
+        <span class="snow snow-bottom"></span>
+        <span class="carrot"></span>
+        <span class="coal coal-1"></span>
+        <span class="coal coal-2"></span>
+        <span class="coal coal-3"></span>
+        <span class="eye eye-left"></span>
+        <span class="eye eye-right"></span>
+      </div>
+
+      <div class="house-wrapper">
+        <div class="roof"></div>
+        <div class="chimney"></div>
+        <div class="smoke smoke-one"></div>
+        <div class="smoke smoke-two"></div>
+        <div class="house-body">
+          <div class="window">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="door"></div>
+        </div>
+      </div>
+
+      <div class="horse"></div>
+      <div class="ground"></div>
+    </main>
+  </div>
+</body>
+</html>
