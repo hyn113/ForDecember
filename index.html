@@ -1,115 +1,135 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8" />
-  <title>For December</title>
-  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=1920">
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dongle&family=Josefin+Slab:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <title>For December</title>
 </head>
+
 <body>
-  <div class="app">
-    <aside class="sidebar">
-      <div class="sidebar-content">
-        <h1 class="app-title">For December</h1>
 
-        <section class="panel-section">
-          <h2 class="section-title">Typo</h2>
-          <p class="typo-preview">
-            적고있는 글이 내려오고 있습니다.적고있는 글이 내려오고 있습니다.최대 50글자까지 간으
-          </p>
+  <!-- 왼쪽 패널 -->
+  <div id="left-panel">
+    <h1 class="panel-title">For December</h1>
 
-          <div class="control-row">
-            <span class="control-label">Typo Color</span>
-            <span class="color-swatch swatch-white" aria-label="Typo color"></span>
-          </div>
+    <!-- Typo -->
+    <section class="panel-block">
+      <h2 class="block-title">Typo</h2>
 
-          <div class="slider-control">
-            <div class="slider-label">Typo Size</div>
-            <div class="slider-track">
-              <span class="slider-thumb" style="--position: 65%"></span>
-            </div>
-          </div>
-
-          <div class="slider-control">
-            <div class="slider-label">Falling Speed</div>
-            <div class="slider-track">
-              <span class="slider-thumb" style="--position: 25%"></span>
-            </div>
-          </div>
-        </section>
-
-        <section class="panel-section">
-          <h2 class="section-title">Background</h2>
-
-          <div class="control-row">
-            <span class="control-label">Background Color</span>
-            <span class="color-swatch swatch-sky" aria-label="Sky color"></span>
-          </div>
-
-          <div class="control-row">
-            <span class="control-label">Rooftop Color</span>
-            <span class="color-swatch swatch-roof" aria-label="Roof color"></span>
-          </div>
-
-          <div class="control-row">
-            <span class="control-label">House Color</span>
-            <span class="color-swatch swatch-house" aria-label="House color"></span>
-          </div>
-
-          <div class="graphic-picker">
-            <span class="control-label">Grapic</span>
-            <ul class="graphic-list" role="list">
-              <li>horse</li>
-              <li class="active">Snowman</li>
-              <li>tree</li>
-            </ul>
-          </div>
-        </section>
+      <div class="input-box">
+        <textarea id="textInput" maxlength="50" placeholder="원하는 글자를 입력해보세요!"></textarea>
       </div>
 
-      <button class="capture-btn">Capture</button>
-    </aside>
-
-    <main class="scene">
-      <div class="cloud cloud-small"></div>
-      <div class="cloud cloud-large"></div>
-
-      <div class="tree">
-        <span class="tree-shape"></span>
-        <span class="tree-trunk"></span>
+      <div class="row">
+        <span>Typo Color</span>
+        <input type="color" id="typoColor" class="color-chip" value="#FFFFFF">
       </div>
 
-      <div class="snowman">
-        <span class="snow snow-top"></span>
-        <span class="snow snow-middle"></span>
-        <span class="snow snow-bottom"></span>
-        <span class="carrot"></span>
-        <span class="coal coal-1"></span>
-        <span class="coal coal-2"></span>
-        <span class="coal coal-3"></span>
-        <span class="eye eye-left"></span>
-        <span class="eye eye-right"></span>
+      <div class="slider-block">
+        <label>Typo Size</label>
+        <input type="range" id="typoSize" min="12" max="90" value="40">
       </div>
 
-      <div class="house-wrapper">
-        <div class="roof"></div>
-        <div class="chimney"></div>
-        <div class="smoke smoke-one"></div>
-        <div class="smoke smoke-two"></div>
-        <div class="house-body">
-          <div class="window">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-          <div class="door"></div>
+      <div class="slider-block">
+        <label>Falling Speed</label>
+        <input type="range" id="fallSpeed" min="1" max="10" value="5">
+      </div>
+    </section>
+
+    <!-- Background -->
+    <section class="panel-block">
+      <h2 class="block-title">Background</h2>
+
+      <div class="row">
+        <span>Background Color</span>
+        <input type="color" id="bgColor" class="color-chip">
+      </div>
+
+      <div class="row">
+        <span>Rooftop Color</span>
+        <input type="color" id="roofColor" class="color-chip" value="#503E39">
+      </div>
+
+      <div class="row">
+        <span>House Color</span>
+        <input type="color" id="houseColor" class="color-chip" value="#C3F1D1">
+      </div>
+
+      <div class="row graphic-row">
+        <span>Graphic</span>
+        <div class="graphic-list">
+          <div class="g-item" data-type="horse">horse</div>
+          <div class="g-item" data-type="snowman">snowman</div>
+          <div class="g-item" data-type="tree">tree</div>
         </div>
       </div>
+    </section>
 
-      <div class="horse"></div>
-      <div class="ground"></div>
-    </main>
+    <div id="captureBtn">Capture</div>
   </div>
+
+  <!-- 오른쪽 캔버스 -->
+  <div id="canvas-area">
+
+    <div id="house-stack">
+
+      <!-- INLINE ROOFTOP SVG (+35px shifted) -->
+  <svg id="rooftop" style="transform: translateY(20px)" width="1001" height="375" viewBox="0 0 1001 375" xmlns="http://www.w3.org/2000/svg">
+  <path d="
+    M865.732 45
+    C868.494 45.000235862 870.732 47.23872 870.732 50
+    V296.394
+    L998.483 383.103
+    C1002.56 385.869 1000.6 392.239 995.675 392.239
+    H5.00885
+    C0.0835949 392.239 -1.87399 385.869 2.20123 383.103
+    L497.534 46.90527
+    C499.229 45.754705 501.455 45.754705 503.15 46.90527
+    L698.431 179.447
+    V50
+    C698.431 47.23858 700.669 45.000000142652 703.431 45
+    H865.732
+    Z"
+    fill="#503E39"
+  />
+</svg>
+
+      <!-- INLINE HOUSE SVG -->
+      <svg id="house" width="732" height="477" viewBox="0 0 732 477" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M731.402 466.76H445.701V261.76C445.701 258.998 443.463 256.76 440.701 256.76H289.701C286.94 256.76 284.701 258.998 284.701 261.76V466.76H0V-10H731.402V466.76ZM65.3594 222.76C65.3594 225.521 67.5981 227.76 70.3594 227.76H146.359V129.76H65.3594V222.76ZM153.359 227.76H234.359C237.121 227.76 239.359 225.521 239.359 222.76V129.76H153.359V227.76ZM70.3594 28.7598C67.5981 28.7599 65.3594 30.9984 65.3594 33.7598V124.76H146.359V28.7598H70.3594ZM153.359 124.76H239.359V33.7598C239.359 30.9983 237.121 28.7598 234.359 28.7598H153.359V124.76Z"
+          fill="#C3F1D1" />
+      </svg>
+
+
+    </div>
+
+    <!-- Floor Snow -->
+    <svg id="floor-snow" viewBox="0 0 1600 400" preserveAspectRatio="none">
+      <path d="M0,150 
+      Q400,220 800,180 
+      T1600,170 
+      L1600,300 
+      L0,500 
+      Z" fill="white" />
+    </svg>
+
+    <div id="snow-container"></div>
+    <div id="svg-container"></div>
+    <div id="grain"></div>
+
+  </div>
+
+  <script src="main.js"></script>
 </body>
+
 </html>
